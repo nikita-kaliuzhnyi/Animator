@@ -76,6 +76,39 @@ fn branch(p: Point, d: Point, level: Int, depth: Int) -> List(Path) {
     }
   }
 }
+`],d(["styled_layers",`fn draw(shape_slider: Int) -> List(Path) {
+  let glow = Style(Color(255, 220, 120), Color(80, 40, 0), 55, 0, 1)
+  let glass = Style(Color(120, 220, 255), Color(20, 60, 120), 70, 0, 1)
+  let ink = Style(Color(255, 180, 220), Color(0, 0, 0), 90, 12, 0)
+  let n = 3 + shape_slider / 30
+  list.flatten([
+    [
+      Path(Layer(0, StyledCircle(Point(0, 0), 220, glow)), 0, 18, 2),
+      Path(Layer(1, StyledPolygon([
+        Point(0, 0 - 160),
+        Point(140, 100),
+        Point(0 - 140, 100),
+      ], glass)), 4, 22, 3),
+      Path(Layer(2, StyledCircle(Point(0, 0), 48, ink)), 8, 24, 4),
+    ],
+    dashes(n, 0),
+  ])
+}
+
+fn dashes(n: Int, i: Int) -> List(Path) {
+  case i == n {
+    True -> []
+    False -> {
+      let a = Point(0 - 200 + i * 40, 180)
+      let b = Point(0 - 160 + i * 40, 260)
+      let s = Style(Color(180, 255, 200), Color(0, 0, 0), 85, 10, 0)
+      [
+        Path(Layer(3, StyledLine(a, b, s)), 10 + i, 20 + i, 3),
+        ..dashes(n, i + 1)
+      ]
+    }
+  }
+}
 `],d(["mandala",`fn draw(shape_slider: Int) -> List(Path) {
   let rings = 4 + shape_slider / 25
   list.flatten([
@@ -195,7 +228,7 @@ fn spin(p: Point, d: Point, i: Int, n: Int) -> List(Path) {
     }
   }
 }
-`],w))))))));var Ax="animator-drawings",Z$="";function Pc(){let e=Rl;if(e instanceof x)return[Rl,""];{let t=e.head[0];return[Rl,t]}}function Qk(e){let t=e[0],n=e[1];return t+`
+`],w)))))))));var Ax="animator-drawings",Z$="";function Pc(){let e=Rl;if(e instanceof x)return[Rl,""];{let t=e.head[0];return[Rl,t]}}function Qk(e){let t=e[0],n=e[1];return t+`
 `+we(ur(n))+`
 `+n+`
 `}function ey(e,t){return t+`
